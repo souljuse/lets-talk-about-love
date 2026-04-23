@@ -1,0 +1,420 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featured = posts[0];
+const recent = posts.slice(1, 4);
+const rest = posts.slice(4);
+
+const categories = [...new Set(posts.map(p => p.data.category))];
+---
+
+<Layout title="Home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="hero-kicker">Un blog su amore, scienze e relazioni</p>
+        <h1 class="hero-title">Parliamo di amore.<br/><em>Davvero.</em></h1>
+        <p class="hero-body">
+          Neuroscienze, psicologia, filosofia, esperimenti e nuove teorie:
+          tutto ciò che la ricerca ha scoperto sul sentimento più antico del mondo.
+        </p>
+        <a href="/blog" class="cta-button">Leggi gli articoli</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured post -->
+  {featured && (
+    <section class="featured-section">
+      <div class="container">
+        <p class="section-label">Articolo in evidenza</p>
+        <a href={`/blog/${featured.slug}`} class="featured-card">
+          <div class="featured-meta">
+            <span class="category-badge">{featured.data.category}</span>
+            <span class="reading-time-small">{featured.data.readingTime} min</span>
+          </div>
+          <h2 class="featured-title">{featured.data.title}</h2>
+          <p class="featured-desc">{featured.data.description}</p>
+          <time class="featured-byline">{featured.data.pubDate.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- Recent posts -->
+  <section class="recent-section">
+    <div class="container">
+      <p class="section-label">Ultimi articoli</p>
+      <div class="posts-grid">
+        {recent.map(post => (
+          <a href={`/blog/${post.slug}`} class="post-card">
+            <div class="card-meta">
+              <span class="category-badge">{post.data.category}</span>
+              <span class="reading-time-small">{post.data.readingTime} min</span>
+            </div>
+            <h3 class="card-title">{post.data.title}</h3>
+            <p class="card-desc">{post.data.description}</p>
+            <div class="card-byline">
+              <time class="card-date">{post.data.pubDate.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories strip -->
+  <section class="categories-section">
+    <div class="container">
+      <p class="section-label">Esplora per tema</p>
+      <div class="categories-grid">
+        {categories.map(cat => {
+          const count = posts.filter(p => p.data.category === cat).length;
+          return (
+            <div class="category-card">
+              <span class="cat-name">{cat}</span>
+              <span class="cat-count">{count} {count === 1 ? 'articolo' : 'articoli'}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- More posts -->
+  {rest.length > 0 && (
+    <section class="more-section">
+      <div class="container">
+        <p class="section-label">Tutti gli articoli</p>
+        <div class="list-posts">
+          {rest.map(post => (
+            <a href={`/blog/${post.slug}`} class="list-post-item">
+              <div class="list-left">
+                <span class="category-badge">{post.data.category}</span>
+                <h3 class="list-title">{post.data.title}</h3>
+                <time class="list-author">{post.data.pubDate.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+              </div>
+              <div class="list-right">
+                <time class="list-date">{post.data.pubDate.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+                <span class="list-arrow">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2d1212 60%, #1a0808 100%);
+    color: white;
+    padding: 6rem 0 5rem;
+  }
+
+  .hero-inner {
+    max-width: 640px;
+  }
+
+  .hero-kicker {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    color: #fff;
+  }
+
+  .hero-title em {
+    color: #ff9999;
+    font-style: italic;
+  }
+
+  .hero-body {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--color-accent);
+    color: white;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cta-button:hover {
+    background: #e74c3c;
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  /* Sections */
+  .featured-section,
+  .recent-section,
+  .categories-section,
+  .more-section {
+    padding: 4rem 0;
+  }
+
+  .featured-section {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Featured card */
+  .featured-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    max-width: 780px;
+  }
+
+  .featured-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    border-color: #d4c8be;
+  }
+
+  .featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .reading-time-small {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .featured-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .featured-desc {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .featured-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Posts grid */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    border-color: #d4c8be;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+    color: var(--color-text);
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-byline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.85rem;
+    margin-top: auto;
+  }
+
+  .card-author {
+    font-weight: 500;
+  }
+
+  /* Categories */
+  .categories-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .category-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cat-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .cat-count {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  /* List posts */
+  .list-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .list-post-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+  }
+
+  .list-post-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .list-post-item:hover .list-title {
+    color: var(--color-accent);
+  }
+
+  .list-post-item:hover .list-arrow {
+    transform: translateX(4px);
+    color: var(--color-accent);
+  }
+
+  .list-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .list-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-text);
+    transition: color 0.2s;
+  }
+
+  .list-author {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  .list-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .list-date {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .list-arrow {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  @media (max-width: 640px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .list-right {
+      display: none;
+    }
+  }
+</style>

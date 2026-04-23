@@ -1,0 +1,124 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  readingTime: number;
+}
+
+const { title, description, pubDate, category, readingTime } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('it-IT', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={title} description={description}>
+  <article class="blog-post">
+    <div class="post-header">
+      <div class="container">
+        <div class="post-meta-top">
+          <span class="category-badge">{category}</span>
+          <span class="reading-time">{readingTime} min di lettura</span>
+        </div>
+        <h1 class="post-title">{title}</h1>
+        <p class="post-description">{description}</p>
+        <time class="post-date" datetime={pubDate.toISOString()}>{formattedDate}</time>
+      </div>
+    </div>
+
+    <div class="post-body container">
+      <div class="prose">
+        <slot />
+      </div>
+
+      <div class="post-footer">
+        <a href="/blog" class="back-link">← Torna agli articoli</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .blog-post {
+    padding-bottom: 4rem;
+  }
+
+  .post-header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2d1212 50%, #1a0a0a 100%);
+    color: white;
+    padding: 4rem 0 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .post-meta-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-meta-top .category-badge {
+    background: rgba(255,255,255,0.15);
+    color: #ffcccc;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .reading-time {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .post-description {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    max-width: 680px;
+    margin-bottom: 1.25rem;
+  }
+
+  .post-date {
+    display: block;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .post-body {
+    max-width: 720px;
+  }
+
+  .post-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+</style>

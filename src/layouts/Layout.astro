@@ -1,0 +1,262 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Un blog sull'amore: psicologia, neuroscienze, filosofia e nuove teorie per capire il sentimento più complesso del mondo." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} — Let's Talk About Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="logo">
+          <span class="logo-symbol">♡</span>
+          <span class="logo-text">Let's Talk About Love</span>
+        </a>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/blog">Articoli</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2024 Let's Talk About Love — Un blog sull'amore</p>
+        <p class="footer-tagline"><em>"L'amore è la risposta più antica a una domanda che non sappiamo ancora formulare."</em></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --color-bg: #faf8f5;
+    --color-bg-card: #ffffff;
+    --color-text: #1a1a1a;
+    --color-text-muted: #6b6b6b;
+    --color-accent: #c0392b;
+    --color-accent-light: #f8e8e6;
+    --color-accent-hover: #962d22;
+    --color-border: #e8e0d8;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --max-width: 1100px;
+    --radius: 8px;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Header */
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.95);
+  }
+
+  .site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .logo-symbol {
+    font-size: 1.4rem;
+    color: var(--color-accent);
+  }
+
+  .logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  nav {
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--color-text);
+    color: #aaa;
+    padding: 2.5rem 0;
+    margin-top: 5rem;
+    text-align: center;
+  }
+
+  .site-footer p {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    color: #777;
+    font-size: 0.8rem !important;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    line-height: 1.25;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Category badges */
+  .category-badge {
+    display: inline-block;
+    padding: 0.2em 0.75em;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* Prose content */
+  .prose {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #2a2a2a;
+  }
+
+  .prose h2 {
+    font-size: 1.6rem;
+    margin: 2.5rem 0 1rem;
+    color: var(--color-text);
+  }
+
+  .prose h3 {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.75rem;
+    color: var(--color-text);
+  }
+
+  .prose p {
+    margin-bottom: 1.4rem;
+  }
+
+  .prose ul, .prose ol {
+    margin: 0 0 1.4rem 1.5rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.4rem;
+  }
+
+  .prose strong {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .prose em {
+    font-style: italic;
+  }
+
+  .prose blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2rem 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .prose hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 2.5rem 0;
+  }
+
+  @media (max-width: 640px) {
+    .logo-text {
+      font-size: 1rem;
+    }
+
+    nav {
+      gap: 1.2rem;
+    }
+  }
+</style>

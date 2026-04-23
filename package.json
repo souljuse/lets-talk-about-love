@@ -1,0 +1,14 @@
+{
+  "name": "lets-talk-about-love",
+  "version": "1.0.0",
+  "author": "Irene Oppo",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.0"
+  }
+}

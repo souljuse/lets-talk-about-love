@@ -36,11 +36,9 @@ Questo non prova necessariamente nulla. Le carriere accademiche possono prendere
 
 La seconda linea di verifica che ho seguito riguarda i partecipanti al programma.
 
-Il sito indica che il Love Reflex ha seguito *oltre 340 casi documentati*. Non è un numero piccolo: se anche solo un decimo di questi partecipanti avesse parlato dell'esperienza in qualche forum, community o spazio online, ci sarebbe qualcosa da trovare.
+Il sito indica che il Love Reflex ha seguito *oltre 120 casi documentati*. Non è un numero piccolo: se anche solo un decimo di questi partecipanti avesse parlato dell'esperienza in qualche forum, community o spazio online, ci sarebbe qualcosa da trovare.
 
 Ho cercato. Ho chiesto in alcuni gruppi dedicati alla psicologia delle relazioni, in thread su Reddit italiani, in alcune community di Facebook frequentate da chi si interessa di crescita personale e dinamiche affettive. Ho trovato riferimenti al sito — qualcuno che lo aveva incrociato, qualcuno che aveva compilato la candidatura — ma nessuno che dichiarasse di essere stato effettivamente selezionato e di aver partecipato al programma.
-
-Ho contattato direttamente l'indirizzo email indicato sul sito: **<info@lovereflexmethod.eu>**. Ho ricevuto una risposta automatica che confermava la ricezione del messaggio e indicava tempi di risposta di cinque-sette giorni lavorativi. Non ho ricevuto altro.
 
 Forse il programma opera con discrezione totale, e i partecipanti — selezionati anche per la loro riservatezza — non parlano. Forse. Ma l'impossibilità di trovare una sola voce indipendente che confermi l'esistenza del programma come esperienza vissuta è un dato che ho faticato a ignorare.
 
@@ -54,9 +52,9 @@ Il risultato è stato immediato e inequivocabile: si tratta di una stock image. 
 
 Tra i link indicizzati ce n'era uno che rimandava a una pagina nel frattempo rimossa, recuperabile solo parzialmente attraverso una cache. Si trattava di un articolo pubblicato su un piccolo blog tedesco di cronaca locale, risalente al 2013 e poi cancellato — il tipo di contenuto che sopravvive in frammenti solo perché qualche crawler l'ha indicizzato prima della rimozione.
 
-Nell'articolo si menzionava una persona con il nome Elen Eiffel che nel 2009 era stata condannata da un tribunale di Berlino per aver tentato di aggredire delle coppiette in alcuni parchi cittadini. La donna era stata giudicata parzialmente incapace di intendere e di volere al momento dei fatti, e aveva trascorso diversi anni in una struttura psichiatrica giudiziaria prima di essere rilasciata.
+Nell'articolo si menzionava una persona con il nome Elen Eiffel che nel 2009 era stata denunciata per aver tentato di aggredire delle coppiette in alcuni parchi cittadini.
 
-Non sono in grado di verificare in modo indipendente questa informazione: la pagina originale non esiste più, la fonte è anonima, e non ho trovato riscontri in archivi giornalistici tedeschi accessibili. Lo riporto non come fatto accertato, ma perché ritengo che chi sta valutando di acquistare questo corso abbia il diritto di sapere cosa ho trovato.
+Non sono in grado di verificare in modo indipendente questa informazione: la pagina originale non esiste più, la fonte è anonima, e non ho trovato riscontri in archivi giornalistici tedeschi accessibili. Lo riporto non come fatto accertato, ma perché ritengo che chi sta valutando di acquistare questo metodo abbia il diritto di sapere cosa ho trovato.
 
 Messo insieme a tutto il resto — le credenziali inventate, i candidati irreperibili, l'identità costruita su una foto falsa — il quadro è abbastanza chiaro. Non si tratta di un mistero: si tratta di una truffa.
 
